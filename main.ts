@@ -31,6 +31,8 @@ survivors.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 process.stdout.write(JSON.stringify(survivors));
 `;
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+// Fall back to /output when the harness names no output directory
+// (an empty value counts as naming none, so use || rather than ??).
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, 'entry.txt'), solution, 'utf8');
